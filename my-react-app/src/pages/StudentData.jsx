@@ -39,7 +39,7 @@ function StudentData({ students, onDeleteStudent }) {
                   <td className="table-actions">
                     <button
                       className="secondary-button table-button"
-                      onClick={() => navigate(`/registration/${student.id}`)}
+                      onClick={() => navigate(`/add-student/${student.id}`)}
                     >
                       Update
                     </button>

@@ -1,16 +1,24 @@
 import { useEffect, useState } from 'react'
-import { useNavigate } from 'react-router-dom'
+import { useNavigate, useParams } from 'react-router-dom'
 
 function AddStudent({
+  students = [],
   onAddStudent,
   onUpdateStudent,
-  initialStudent,
-  title = 'Add Student',
-  pageTitle = 'Add Student - Student Management',
-  successMessage = 'Student added successfully!',
-  submitLabel = 'Submit',
 }) {
   const navigate = useNavigate()
+  const { studentId } = useParams()
+  const initialStudent = studentId
+    ? students.find((student) => String(student.id) === studentId)
+    : undefined
+  const isEditing = Boolean(studentId && initialStudent)
+  const title = isEditing ? 'Update Student' : 'Add Student'
+  const pageTitle = `${title} - Student Management`
+  const successMessage = isEditing
+    ? 'Student updated successfully!'
+    : 'Student added successfully!'
+  const submitLabel = isEditing ? 'Save Changes' : 'Submit'
+  const cancelPath = isEditing ? '/student-data' : '/students'
   const [name, setName] = useState(initialStudent?.name ?? '')
   const [age, setAge] = useState(initialStudent ? String(initialStudent.age) : '')
   const [department, setDepartment] = useState(initialStudent?.department ?? '')
@@ -19,6 +27,14 @@ function AddStudent({
   useEffect(() => {
     document.title = pageTitle
   }, [pageTitle])
+
+  if (studentId && !initialStudent) {
+    return (
+      <section className="page-section">
+        <p className="error-message" role="alert">Student record not found.</p>
+      </section>
+    )
+  }
 
   const clearFieldError = (field) => {
     setErrors((currentErrors) => {
@@ -65,7 +81,7 @@ function AddStudent({
       onAddStudent(updatedDetails)
     }
 
-    navigate(initialStudent ? '/student-data' : '/students', {
+    navigate(isEditing ? '/student-data' : '/students', {
       state: { successMessage },
     })
   }
@@ -73,7 +89,7 @@ function AddStudent({
   return (
     <section className="form-page">
       <div className="form-card">
-        <p className="eyebrow">{initialStudent ? 'Edit Record' : 'New Record'}</p>
+        <p className="eyebrow">{isEditing ? 'Edit Record' : 'New Record'}</p>
         <h1>{title}</h1>
 
         <form onSubmit={handleSubmit} noValidate>
@@ -138,7 +154,7 @@ function AddStudent({
             <button
               type="button"
               className="secondary-button"
-              onClick={() => navigate('/students')}
+              onClick={() => navigate(cancelPath)}
             >
               Cancel
             </button>

@@ -19,9 +19,6 @@ function Navbar() {
         <NavLink to="/add-student">
           Add Student
         </NavLink>
-        <NavLink to="/registration">
-          Registration
-        </NavLink>
       </div>
     </nav>
   )

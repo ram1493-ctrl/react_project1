@@ -5,7 +5,6 @@ import Home from './pages/Home'
 import StudentList from './pages/StudentList'
 import StudentData from './pages/StudentData'
 import AddStudent from './pages/AddStudent'
-import Registration from './pages/Registration'
 import './App.css'
 
 const initialStudents = [
@@ -100,24 +99,20 @@ function App() {
           />
           <Route
             path="/add-student"
-            element={<AddStudent onAddStudent={addStudent} />}
-          />
-          <Route
-            path="/registration"
             element={
-              <Registration
+              <AddStudent
                 students={students}
-                onRegister={addStudent}
+                onAddStudent={addStudent}
                 onUpdateStudent={updateStudent}
               />
             }
           />
           <Route
-            path="/registration/:studentId"
+            path="/add-student/:studentId"
             element={
-              <Registration
+              <AddStudent
                 students={students}
-                onRegister={addStudent}
+                onAddStudent={addStudent}
                 onUpdateStudent={updateStudent}
               />
             }
